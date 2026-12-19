@@ -1,0 +1,314 @@
+/* =========================================================
+   MOBILE OVERRIDES (Active only when <= 768px)
+   ========================================================= */
+body.pf2e-phone-mode #board,
+body.pf2e-phone-mode #ui-top,
+body.pf2e-phone-mode #ui-left,
+body.pf2e-phone-mode #ui-right,
+body.pf2e-phone-mode #ui-bottom,
+body.pf2e-phone-mode #players,
+body.pf2e-phone-mode #hotbar {
+  display: none !important;
+}
+
+body.pf2e-phone-mode #join-game-form,
+body.pf2e-phone-mode .app.window-app#join-game {
+  width: 94vw !important;
+  max-width: 420px !important;
+  left: 3vw !important;
+  top: 5vh !important;
+  margin: 0 auto !important;
+}
+
+/* =========================================================
+   PHONE CONTROLLER SHELL
+   ========================================================= */
+#pf2e-phone-controller {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #121212;
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.pc-header {
+  background: #1e1e1e;
+  border-bottom: 2px solid #333;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pc-char-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffd54f;
+}
+
+.pc-token-status {
+  font-size: 0.85rem;
+  color: #bdbdbd;
+}
+
+.pc-refresh-btn {
+  background: #2c2c2c;
+  color: #ffd54f;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-refresh-btn:active {
+  background: #ffd54f;
+  color: #121212;
+}
+
+.pc-pages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-page {
+  display: none;
+  flex: 1;
+}
+
+.pc-page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.pc-page[data-page="1"].active {
+  justify-content: center;
+}
+
+/* =========================================================
+   PAGE 1: 8-WAY D-PAD
+   ========================================================= */
+.pc-dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.pc-dpad-btn,
+.pc-dpad-center {
+  background: #262626;
+  color: #ffffff;
+  border: 2px solid #444;
+  border-radius: 12px;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  cursor: pointer;
+}
+
+.pc-dpad-btn:active,
+.pc-dpad-center:active {
+  background: #ffd54f;
+  color: #121212;
+  border-color: #ffd54f;
+}
+
+.pc-dpad-center {
+  background: #332900;
+  border-color: #ffd54f;
+  color: #ffd54f;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.pc-hint {
+  text-align: center;
+  color: #9e9e9e;
+  font-size: 0.9rem;
+  margin-top: 16px;
+}
+
+/* =========================================================
+   PAGES 2–5: CARDS, BUTTONS & ROLL ROWS
+   ========================================================= */
+.pc-section-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9e9e9e;
+  margin: 4px 0 2px;
+}
+
+.pc-card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.pc-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pc-btn-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.pc-btn-row.two-col {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 0;
+}
+
+.pc-action-btn {
+  background: #2c2c2c;
+  color: #f5f5f5;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 10px 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.pc-action-btn:active {
+  background: #ffd54f;
+  color: #121212;
+}
+
+.pc-action-btn.dmg {
+  border-color: #ef5350;
+  color: #ffcdd2;
+}
+
+.pc-action-btn.crit {
+  border-color: #ffa726;
+  color: #ffe0b2;
+}
+
+.pc-desc {
+  display: none;
+  font-size: 0.85rem;
+  color: #ccc;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #333;
+  line-height: 1.4;
+}
+
+.pc-desc.open {
+  display: block;
+}
+
+.pc-row {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-row-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.pc-row-sub {
+  font-size: 0.8rem;
+  color: #9e9e9e;
+  margin-top: 2px;
+}
+
+.pc-roll-pill {
+  background: #2c2c2c;
+  color: #ffd54f;
+  border: 1px solid #ffd54f;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pc-roll-pill:active {
+  background: #ffd54f;
+  color: #121212;
+}
+
+.pc-focus-bar {
+  background: #252010;
+  border: 1px solid #ffd54f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================================================
+   BOTTOM 5-PAGE NAVIGATION BAR
+   ========================================================= */
+.pc-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #1e1e1e;
+  border-top: 2px solid #333;
+  height: 64px;
+}
+
+.pc-nav-btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid #2c2c2c;
+  color: #bdbdbd;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-nav-btn:last-child {
+  border-right: none;
+}
+
+.pc-nav-btn.active {
+  background: #2c2c2c;
+  color: #ffd54f;
+  border-top: 3px solid #ffd54f;
+}
