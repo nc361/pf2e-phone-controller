@@ -1,13 +1,23 @@
 /* =========================================================
    MOBILE OVERRIDES (Active only when <= 768px)
    ========================================================= */
+html:has(body.pf2e-phone-mode),
+body.pf2e-phone-mode {
+  width: 100vw !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  touch-action: manipulation;
+}
+
 body.pf2e-phone-mode #board,
 body.pf2e-phone-mode #ui-top,
 body.pf2e-phone-mode #ui-left,
 body.pf2e-phone-mode #ui-right,
 body.pf2e-phone-mode #ui-bottom,
 body.pf2e-phone-mode #players,
-body.pf2e-phone-mode #hotbar {
+body.pf2e-phone-mode #hotbar,body.pf2e-phone-mode#mobile-dock, body.pf2e-phone-mode#notifications{
   display: none !important;
 }
 
@@ -26,6 +36,10 @@ body.pf2e-phone-mode .app.window-app#join-game {
 #pf2e-phone-controller {
   position: fixed;
   inset: 0;
+  width: 100vw !important;
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+  z-index: 99999 !important;
   z-index: 9999;
   background: #121212;
   color: #f5f5f5;

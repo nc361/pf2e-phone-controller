@@ -4,6 +4,17 @@ function isMobilePhone() {
   return window.innerWidth <= MOBILE_BREAKPOINT;
 }
 
+// Force mobile browsers to report true device width instead of virtual desktop width (~980px)
+(function enforceMobileViewport() {
+  let viewport = document.querySelector('meta[name="viewport"]');
+  if (!viewport) {
+    viewport = document.createElement('meta');
+    viewport.name = 'viewport';
+    document.head.appendChild(viewport);
+  }
+  viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+})();
+
 // 1. Apply mobile class early (including on the login screen)
 Hooks.once("init", () => {
   if (isMobilePhone()) {
